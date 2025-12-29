@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+</head>
+<body>
+    <h2>Simple URL Shortener</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="url" name="original_url" required>
+        <button type="submit">Create</button>
+    </form>
+
+    {% if short_url %}
+        <p>Short URL:</p>
+        <a href="{{ short_url }}">{{ short_url }}</a>
+    {% endif %}
+</body>
+</html>
